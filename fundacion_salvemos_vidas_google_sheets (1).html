@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundación Salvemos Vidas | Conservación y Rescate Animal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#F2F7F4',
+                            100: '#E2ECE6',
+                            500: '#2D6A4F',
+                            600: '#23533E',
+                            700: '#1B4332',
+                            800: '#143326',
+                            900: '#0D2219',
+                        },
+                        terracotta: {
+                            50: '#FDF4ED',
+                            100: '#FBE6D6',
+                            400: '#E89356',
+                            500: '#D97706',
+                            600: '#C9661E',
+                            700: '#A65114',
+                        },
+                        cream: '#FAF8F5',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fondo Hero panorámico de sabana al atardecer con degradado verde bosque oscuro de izquierda a derecha */
+        .hero-savanna {
+            background-image: 
+                linear-gradient(95deg, rgba(20, 51, 38, 0.96) 0%, rgba(27, 67, 50, 0.88) 42%, rgba(27, 67, 50, 0.42) 72%, rgba(217, 119, 6, 0.22) 100%),
+                url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&q=85');
+            background-size: cover;
+            background-position: center 45%;
+        }
+
+        /* Elevación suave para tarjetas */
+        .card-elevate {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-elevate:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -8px rgba(27, 67, 50, 0.12);
+        }
+
+        /* Transición suave entre vistas independientes */
+        .view-section {
+            animation: viewFadeIn 0.32s ease-out;
+        }
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800 font-sans antialiased selection:bg-terracotta-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- PLANTILLA VECTORIAL REUTILIZABLE DEL LOGOTIPO OFICIAL DE LA FUNDACIÓN SALVEMOS VIDAS -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <defs>
+            <symbol id="fsv-official-logo" viewBox="0 0 400 400">
+                <!-- Fondo blanco circular limpio -->
+                <circle cx="200" cy="200" r="196" fill="#FFFFFF"/>
+
+                <!-- Trayectorias de texto curvado -->
+                <!-- Arco superior para "FUNDACIÓN SALVEMOS VIDAS" -->
+                <path id="fsv-top-arc" d="M 52,205 A 148,148 0 1,1 348,205" fill="none"/>
+                <!-- Arco inferior 1 para "CONSERVACIÓN Y RESCATE ANIMAL" -->
+                <path id="fsv-bottom-arc-1" d="M 48,225 A 154,154 0 0,0 352,225" fill="none"/>
+                <!-- Arco inferior 2 para "PROTECCIÓN DE FAUNA EN PELIGRO" -->
+                <path id="fsv-bottom-arc-2" d="M 32,235 A 172,172 0 0,0 368,235" fill="none"/>
+
+                <!-- Texto Superior Curvado -->
+                <text fill="#1B4332" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="25.5" letter-spacing="1.6">
+                    <textPath href="#fsv-top-arc" startOffset="50%" text-anchor="middle">FUNDACIÓN SALVEMOS VIDAS</textPath>
+                </text>
+
+                <!-- Puntos naranja cálido laterales -->
+                <circle cx="52" cy="214" r="5" fill="#D97706"/>
+                <circle cx="348" cy="214" r="5" fill="#D97706"/>
+
+                <!-- Textos Inferiores Curvados -->
+                <text fill="#1B4332" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="14.5" letter-spacing="0.9">
+                    <textPath href="#fsv-bottom-arc-1" startOffset="50%" text-anchor="middle">CONSERVACIÓN Y RESCATE ANIMAL</textPath>
+                </text>
+                <text fill="#1B4332" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="12.2" letter-spacing="0.8">
+                    <textPath href="#fsv-bottom-arc-2" startOffset="50%" text-anchor="middle">PROTECCIÓN DE FAUNA EN PELIGRO</textPath>
+                </text>
+
+                <!-- Arcos estilizados superiores en verde y naranja -->
+                <path d="M 88,185 C 88,108 162,74 235,88 C 172,86 108,120 98,188 Z" fill="#1B4332"/>
+                <path d="M 102,178 C 108,112 172,82 242,96 C 178,94 120,124 108,180 Z" fill="#6A994E"/>
+                <path d="M 114,172 C 122,118 180,92 246,105 C 186,104 134,128 120,174 Z" fill="#D97706"/>
+
+                <!-- Silueta de Elefante Verde Bosque -->
+                <g fill="#1B4332">
+                    <!-- Cuerpo, patas, cabeza y trompa -->
+                    <path d="M 112,218 C 112,172 135,142 172,140 C 182,132 198,124 214,130 C 228,136 238,148 242,165 C 246,182 254,194 264,193 C 270,192 271,185 268,181 C 276,184 277,196 268,202 C 254,209 238,197 232,179 L 228,195 L 228,236 L 210,236 L 208,204 L 182,206 L 178,242 L 160,242 L 160,206 L 138,206 L 136,232 L 120,232 L 122,196 C 115,204 111,212 110,220 Z"/>
+                    <!-- Oreja del elefante con contorno claro -->
+                    <path d="M 184,142 C 174,148 172,172 184,184 C 196,192 212,182 212,164 C 212,148 198,138 184,142 Z" fill="#1B4332" stroke="#FFFFFF" stroke-width="2.2"/>
+                    <!-- Colmillo blanco/marfil -->
+                    <path d="M 236,174 C 248,181 264,182 277,174 C 266,186 248,188 234,180 Z" fill="#FAF8F5"/>
+                    <!-- Ojo -->
+                    <circle cx="222" cy="154" r="2" fill="#FFFFFF"/>
+                </g>
+
+                <!-- Ave Volando Arriba a la Derecha -->
+                <g transform="translate(262, 102)">
+                    <!-- Ala trasera -->
+                    <path d="M 18,22 C 8,10 2,2 4,-4 C 10,2 18,10 24,18 Z" fill="#2D6A4F"/>
+                    <!-- Ala principal -->
+                    <path d="M 16,24 C 2,14 -8,8 -10,14 C -4,20 4,26 14,30 Z" fill="#386641"/>
+                    <path d="M 14,26 C 0,20 -8,18 -8,23 C -2,27 6,30 14,32 Z" fill="#6A994E"/>
+                    <!-- Cuerpo naranja cálido -->
+                    <path d="M 14,26 C 22,20 32,20 38,26 C 32,33 22,36 12,35 L 2,42 L 6,33 Z" fill="#D97706"/>
+                    <!-- Pico y ojo -->
+                    <polygon points="37,24 44,27 37,29" fill="#1B4332"/>
+                    <circle cx="33" cy="25" r="1.4" fill="#FFFFFF"/>
+                </g>
+
+                <!-- Rama con Hojas Verdes a la Derecha -->
+                <g transform="translate(252, 162)">
+                    <path d="M 6,96 C 14,68 24,42 36,16" fill="none" stroke="#2D6A4F" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Hojas -->
+                    <path d="M 35,18 C 36,4 46,-4 52,2 C 52,12 44,18 35,18 Z" fill="#6A994E"/>
+                    <path d="M 27,36 C 14,28 10,16 18,14 C 26,16 29,26 27,36 Z" fill="#386641"/>
+                    <path d="M 24,44 C 36,36 48,38 50,46 C 42,52 32,50 24,44 Z" fill="#6A994E"/>
+                    <path d="M 16,62 C 4,56 0,44 8,42 C 16,44 19,54 16,62 Z" fill="#2D6A4F"/>
+                    <path d="M 14,72 C 26,64 38,68 38,76 C 30,82 20,78 14,72 Z" fill="#6A994E"/>
+                </g>
+
+                <!-- Jaguar Moteado a la Izquierda -->
+                <g transform="translate(86, 174)">
+                    <!-- Contorno blanco separador -->
+                    <path d="M 6,62 C 12,42 28,32 46,28 C 46,20 52,14 60,14 C 68,14 74,20 76,27 L 84,33 C 85,37 82,41 76,42 L 73,47 C 66,48 61,45 59,42 C 57,54 57,68 58,82 L 10,74 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+                    <!-- Cuerpo y cabeza ocre/naranja -->
+                    <path d="M 6,62 C 12,42 28,32 46,28 C 46,20 52,14 60,14 C 68,14 74,20 76,27 L 84,33 C 85,37 82,41 76,42 L 73,47 C 66,48 61,45 59,42 C 57,54 57,68 58,82 L 10,74 Z" fill="#E89346" stroke="#1B4332" stroke-width="2" stroke-linejoin="round"/>
+                    <!-- Oreja -->
+                    <path d="M 48,18 C 47,12 53,10 56,15 Z" fill="#1B4332"/>
+                    <!-- Ojo y hocico -->
+                    <circle cx="66" cy="26" r="2.2" fill="#1B4332"/>
+                    <path d="M 79,33 L 84,34 L 80,37 Z" fill="#1B4332"/>
+                    <path d="M 66,41 C 71,42 75,41 78,39" fill="none" stroke="#1B4332" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Manchas / Rosetas del jaguar -->
+                    <circle cx="38" cy="40" r="2.5" fill="none" stroke="#1B4332" stroke-width="1.8"/>
+                    <circle cx="28" cy="48" r="2.8" fill="none" stroke="#1B4332" stroke-width="1.8"/>
+                    <circle cx="44" cy="52" r="2.6" fill="none" stroke="#1B4332" stroke-width="1.8"/>
+                    <circle cx="20" cy="58" r="2.6" fill="none" stroke="#1B4332" stroke-width="1.8"/>
+                    <circle cx="36" cy="63" r="2.8" fill="none" stroke="#1B4332" stroke-width="1.8"/>
+                    <circle cx="49" cy="66" r="2.4" fill="none" stroke="#1B4332" stroke-width="1.8"/>
+                    <circle cx="53" cy="24" r="1.5" fill="#1B4332"/>
+                    <circle cx="56" cy="31" r="1.5" fill="#1B4332"/>
+                </g>
+
+                <!-- Tortuga Marina en el Centro -->
+                <g transform="translate(152, 224)">
+                    <!-- Aleta trasera izquierda -->
+                    <path d="M 10,36 C 2,42 -2,50 4,53 C 10,54 16,46 18,40 Z" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <!-- Caparazón ovalado -->
+                    <ellipse cx="44" cy="28" rx="34" ry="20" transform="rotate(-12 44 28)" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <!-- Placas del caparazón -->
+                    <path d="M 22,26 L 38,18 L 54,18 L 66,24 M 38,18 L 35,34 M 54,18 L 52,32 M 18,34 L 35,34 L 52,32 L 68,28" fill="none" stroke="#A7C957" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Cabeza -->
+                    <path d="M 74,16 C 82,10 92,10 95,16 C 96,21 89,25 78,24 Z" fill="#386641" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <circle cx="88" cy="15" r="1.6" fill="#FFFFFF"/>
+                    <!-- Aleta delantera -->
+                    <path d="M 52,36 C 46,48 44,62 50,65 C 56,66 62,52 64,38 Z" fill="#2D6A4F" stroke="#FFFFFF" stroke-width="2"/>
+                </g>
+
+                <!-- Dos Manos Protectoras en Tonos Terracota / Naranja Cálido Acunando -->
+                <g>
+                    <!-- Mano Izquierda -->
+                    <path d="M 94,254 C 90,268 92,286 106,302 C 122,318 148,328 176,336 L 188,314 C 166,304 148,292 138,274 C 134,264 134,252 130,248 C 126,245 122,252 123,262 C 120,250 116,238 111,238 C 107,238 106,248 108,260 C 104,248 100,240 96,242 C 92,244 93,250 94,254 Z" fill="#E88D4F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 110,262 C 115,278 126,292 144,304" fill="none" stroke="#C9661E" stroke-width="1.8" stroke-linecap="round"/>
+
+                    <!-- Mano Derecha -->
+                    <path d="M 306,254 C 310,268 308,286 294,302 C 278,318 252,328 224,336 L 212,314 C 234,304 252,292 262,274 C 266,264 266,252 270,248 C 274,245 278,252 277,262 C 280,250 284,238 289,238 C 293,238 294,248 292,260 C 296,248 300,240 304,242 C 308,244 307,250 306,254 Z" fill="#E88D4F" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 290,262 C 285,278 274,292 256,304" fill="none" stroke="#C9661E" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ================= 1. BARRA DE NAVEGACIÓN SUPERIOR ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Izquierda: Logotipo Oficial + "FUNDACIÓN SALVEMOS VIDAS" -->
+                <button type="button" onclick="navigateTo('inicio')" class="flex items-center gap-3 group focus:outline-none text-left">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-sm border border-forest-100 flex items-center justify-center overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+                        <svg class="w-full h-full" viewBox="0 0 400 400" role="img" aria-label="Logotipo Fundación Salvemos Vidas">
+                            <use href="#fsv-official-logo"></use>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="font-extrabold text-forest-800 text-sm sm:text-base tracking-tight">FUNDACIÓN</span>
+                        <span class="font-extrabold text-forest-800 text-sm sm:text-base tracking-tight">SALVEMOS VIDAS</span>
+                    </div>
+                </button>
+
+                <!-- Centro / Derecha: Enlaces de Navegación por Apartados Independientes (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-7 h-full">
+                    <button type="button" onclick="navigateTo('inicio')" class="nav-link relative h-full flex items-center text-sm font-semibold text-terracotta-500 transition-colors" data-view="inicio">
+                        <span>Inicio</span>
+                        <span class="nav-indicator absolute bottom-0 left-0 right-0 h-1 bg-terracotta-500 rounded-t-full"></span>
+                    </button>
+                    <button type="button" onclick="navigateTo('mision')" class="nav-link relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-forest-700 transition-colors" data-view="mision">
+                        <span>Nuestra Misión</span>
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-1 bg-terracotta-500 rounded-t-full"></span>
+                    </button>
+                    <button type="button" onclick="navigateTo('especies')" class="nav-link relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-forest-700 transition-colors" data-view="especies">
+                        <span>Especies en Peligro</span>
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-1 bg-terracotta-500 rounded-t-full"></span>
+                    </button>
+                    <button type="button" onclick="navigateTo('ayudar')" class="nav-link relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-forest-700 transition-colors" data-view="ayudar">
+                        <span>Cómo Ayudar</span>
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-1 bg-terracotta-500 rounded-t-full"></span>
+                    </button>
+                    <button type="button" onclick="navigateTo('noticias')" class="nav-link relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-forest-700 transition-colors" data-view="noticias">
+                        <span>Noticias</span>
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-1 bg-terracotta-500 rounded-t-full"></span>
+                    </button>
+                    <button type="button" onclick="navigateTo('contacto')" class="nav-link relative h-full flex items-center text-sm font-medium text-gray-700 hover:text-forest-700 transition-colors" data-view="contacto">
+                        <span>Contacto</span>
+                        <span class="nav-indicator hidden absolute bottom-0 left-0 right-0 h-1 bg-terracotta-500 rounded-t-full"></span>
+                    </button>
+                </nav>
+
+                <!-- Botón Destacado Naranja: DONAR AHORA + Botón Móvil -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="openDonationModal('Donación General', 50)" 
+                            class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg shadow-sm hover:shadow transition-all">
+                        DONAR AHORA
+                    </button>
+
+                    <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-lg text-forest-800 hover:bg-forest-50 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <button type="button" onclick="navigateTo('inicio')" class="mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-bold text-terracotta-500 bg-terracotta-50" data-view="inicio">Inicio</button>
+            <button type="button" onclick="navigateTo('mision')" class="mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-forest-50" data-view="mision">Nuestra Misión</button>
+            <button type="button" onclick="navigateTo('especies')" class="mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-forest-50" data-view="especies">Especies en Peligro</button>
+            <button type="button" onclick="navigateTo('ayudar')" class="mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-forest-50" data-view="ayudar">Cómo Ayudar</button>
+            <button type="button" onclick="navigateTo('noticias')" class="mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-forest-50" data-view="noticias">Noticias</button>
+            <button type="button" onclick="navigateTo('contacto')" class="mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-forest-50" data-view="contacto">Contacto</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS INDEPENDIENTES -->
+    <main class="flex-1">
+
+        <!-- ================= VISTA 1: INICIO ================= -->
+        <section id="view-inicio" class="view-section">
+            <!-- Banner Principal Hero -->
+            <div class="hero-savanna relative py-14 sm:py-20 lg:py-24 text-white overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                        
+                        <!-- Columna Izquierda (7 cols): Titular en mayúsculas, subtítulo y dos botones -->
+                        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                            <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold uppercase tracking-tight leading-[1.12] drop-shadow-sm">
+                                CADA VIDA CUENTA.<br>
+                                SALVEMOS A LAS<br>
+                                ESPECIES EN PELIGRO.
+                            </h1>
+                            
+                            <p class="text-base sm:text-lg text-white/90 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                                Trabajamos día a día en el rescate, rehabilitación y protección de la fauna silvestre en peligro de extinción. Tu apoyo hace la diferencia.
+                            </p>
+                            
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button type="button" onclick="navigateTo('ayudar')" 
+                                        class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2.5">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <span>Donar Ahora</span>
+                                </button>
+                                
+                                <button type="button" onclick="navigateTo('especies')" 
+                                        class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-forest-900/40 hover:bg-white/15 text-white border border-white/80 font-semibold text-sm sm:text-base backdrop-blur-xs transition-all flex items-center justify-center">
+                                    <span>Conocer Proyectos</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha (5 cols): Medallón Circular Blanco del Logo + Tarjeta de 3 Estadísticas -->
+                        <div class="lg:col-span-5 flex flex-col items-center justify-center space-y-6">
+                            
+                            <!-- Círculo blanco prominente con el logotipo oficial -->
+                            <div class="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full bg-white shadow-2xl p-2 flex items-center justify-center border-4 border-white/90">
+                                <svg class="w-full h-full" viewBox="0 0 400 400" role="img" aria-label="Emblema Oficial Fundación Salvemos Vidas">
+                                    <use href="#fsv-official-logo"></use>
+                                </svg>
+                            </div>
+
+                            <!-- Tarjeta blanca redondeada con las 3 estadísticas clave + selector -->
+                            <div class="w-full max-w-md bg-white/95 backdrop-blur-md text-gray-800 rounded-2xl shadow-xl px-4 py-4 sm:px-6 sm:py-5 border border-white">
+                                <div class="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-forest-700">Impacto Verificado</span>
+                                    <div class="inline-flex bg-cream p-0.5 rounded-lg border border-gray-200">
+                                        <button type="button" id="stat-btn-total" onclick="toggleStats('total')" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-forest-700 text-white transition-all">Histórico Total</button>
+                                        <button type="button" id="stat-btn-year" onclick="toggleStats('year')" class="px-2.5 py-1 rounded-md text-[10px] font-semibold text-gray-600 hover:text-forest-800 transition-all">Último Año</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 divide-x divide-gray-200 text-center">
+                                    <div class="px-2">
+                                        <div id="stat-rescued" class="text-xl sm:text-2xl font-extrabold text-forest-800">9,420+</div>
+                                        <div class="text-[11px] sm:text-xs font-medium text-gray-600 mt-0.5 leading-tight">Animales rescatados</div>
+                                    </div>
+                                    <div class="px-2">
+                                        <div id="stat-species" class="text-xl sm:text-2xl font-extrabold text-forest-800">42</div>
+                                        <div class="text-[11px] sm:text-xs font-medium text-gray-600 mt-0.5 leading-tight">Especies protegidas</div>
+                                    </div>
+                                    <div class="px-2">
+                                        <div id="stat-reserves" class="text-xl sm:text-2xl font-extrabold text-forest-800">150+</div>
+                                        <div class="text-[11px] sm:text-xs font-medium text-gray-600 mt-0.5 leading-tight">Áreas de reserva</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accesos Rápidos Visuales a los Apartados de la Fundación -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Explora Nuestra Labor</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-forest-800 mt-1">Conoce Cada Área de la Fundación</h2>
+                    <p class="text-sm text-gray-600 mt-2">Selecciona un apartado para descubrir nuestros programas de rescate, especies bajo cuidado o reportar fauna en riesgo.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <button type="button" onclick="navigateTo('mision')" class="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm text-left card-elevate group">
+                        <div class="w-12 h-12 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center text-xl mb-4 group-hover:bg-forest-700 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="font-bold text-forest-800 text-base mb-1">Nuestra Misión</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-3">Conoce nuestros 3 pilares de acción: rescate veterinario, restauración y vigilancia.</p>
+                        <span class="text-xs font-bold text-terracotta-500 inline-flex items-center gap-1">Explorar <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('especies')" class="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm text-left card-elevate group">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta-50 text-terracotta-500 flex items-center justify-center text-xl mb-4 group-hover:bg-terracotta-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-paw"></i>
+                        </div>
+                        <h3 class="font-bold text-forest-800 text-base mb-1">Especies en Peligro</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-3">Descubre la ficha de las especies que protegemos y apadrina una hoy mismo.</p>
+                        <span class="text-xs font-bold text-terracotta-500 inline-flex items-center gap-1">Ver especies <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('ayudar')" class="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm text-left card-elevate group">
+                        <div class="w-12 h-12 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center text-xl mb-4 group-hover:bg-forest-700 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="font-bold text-forest-800 text-base mb-1">Cómo Ayudar</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-3">Calcula el impacto real de tu donación, únete como voluntario o crea una alianza.</p>
+                        <span class="text-xs font-bold text-terracotta-500 inline-flex items-center gap-1">Aportar ahora <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+
+                    <button type="button" onclick="navigateTo('contacto')" class="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm text-left card-elevate group">
+                        <div class="w-12 h-12 rounded-xl bg-terracotta-50 text-terracotta-500 flex items-center justify-center text-xl mb-4 group-hover:bg-terracotta-500 group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <h3 class="font-bold text-forest-800 text-base mb-1">Contacto y Rescate</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed mb-3">Línea de emergencia 24/7 para fauna herida, sedes y formulario de atención directa.</p>
+                        <span class="text-xs font-bold text-terracotta-500 inline-flex items-center gap-1">Contactar <i class="fa-solid fa-arrow-right"></i></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISTA 2: NUESTRA MISIÓN ================= -->
+        <section id="view-mision" class="view-section hidden py-12 sm:py-16 bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado con el Emblema Oficial -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-gray-200/80 mb-10 flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-cream p-1.5 border-2 border-forest-100 shadow-inner shrink-0">
+                        <svg class="w-full h-full" viewBox="0 0 400 400" role="img" aria-label="Emblema Fundación Salvemos Vidas">
+                            <use href="#fsv-official-logo"></use>
+                        </svg>
+                    </div>
+                    <div class="text-center md:text-left space-y-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-forest-50 text-forest-700 font-bold text-xs uppercase tracking-wider">Propósito e Historia</span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-forest-800 tracking-tight">Nuestra Misión</h1>
+                        <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                            Nacimos hace más de 12 años con un compromiso inquebrantable: responder ante la pérdida acelerada de biodiversidad mediante ciencia veterinaria, restauración ecológica y participación comunitaria. Cada animal rescatado recibe atención integral hasta volver libre a su hogar natural.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Tarjetas Principales de la Maqueta Ampliadas -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
+                    
+                    <!-- Tarjeta 1: Rescate y Rehabilitación -->
+                    <div class="bg-white rounded-2xl p-7 sm:p-8 shadow-sm border border-gray-200/70 flex flex-col justify-between card-elevate">
+                        <div class="text-center flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-terracotta-50 flex items-center justify-center mb-4">
+                                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                                    <path d="M32 34C32 34 21 26.5 21 19.5C21 16 23.8 13.5 27 13.5C29.2 13.5 31.1 14.8 32 16.6C32.9 14.8 34.8 13.5 37 13.5C40.2 13.5 43 16 43 19.5C43 26.5 32 34 32 34Z" fill="#D97706"/>
+                                    <path d="M12 36C12 42 16 48 26 52L29 46C22 43 18 39 17 34C16.5 31.5 14 31 12.8 33C12.2 34 12 35 12 36Z" fill="#E89356" stroke="#1B4332" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M52 36C52 42 48 48 38 52L35 46C42 43 46 39 47 34C47.5 31.5 50 31 51.2 33C51.8 34 52 35 52 36Z" fill="#E89356" stroke="#1B4332" stroke-width="2" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-forest-800 mb-2">Rescate y Rehabilitación</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Unidades móviles de emergencia veterinaria y hospitales de fauna silvestre equipados con quirófanos, incubadoras y recintos de pre-liberación sin contacto humano innecesario.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100 space-y-2 text-xs text-gray-700">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-forest-600"></i> <span>4 clínicas veterinarias especializadas</span></div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-forest-600"></i> <span>88% de tasa exitosa de reintroducción</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Conservación de Hábitat -->
+                    <div class="bg-white rounded-2xl p-7 sm:p-8 shadow-sm border border-gray-200/70 flex flex-col justify-between card-elevate">
+                        <div class="text-center flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-forest-50 flex items-center justify-center mb-4">
+                                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                                    <path d="M26 14L15 32H22L13 46H39L30 32H37L26 14Z" fill="#2D6A4F" stroke="#1B4332" stroke-width="2" stroke-linejoin="round"/>
+                                    <rect x="24" y="46" width="4" height="7" fill="#D97706"/>
+                                    <path d="M44 22L36 36H41L35 46H53L47 36H52L44 22Z" fill="#6A994E" stroke="#1B4332" stroke-width="2" stroke-linejoin="round"/>
+                                    <rect x="42.5" y="46" width="3" height="7" fill="#D97706"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-forest-800 mb-2">Conservación de Hábitat</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Adquisición y resguardo perpetuo de corredores biológicos que conectan selvas, humedales y costas para garantizar territorios de caza y migración seguros.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100 space-y-2 text-xs text-gray-700">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-forest-600"></i> <span>+48,000 hectáreas bajo conservación</span></div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-forest-600"></i> <span>Viveros de flora nativa y manglares</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: Combate al Tráfico Ilegal -->
+                    <div class="bg-white rounded-2xl p-7 sm:p-8 shadow-sm border border-gray-200/70 flex flex-col justify-between card-elevate">
+                        <div class="text-center flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-terracotta-50 flex items-center justify-center mb-4">
+                                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                                    <path d="M32 10L14 18V32C14 43.5 21.7 53.8 32 57C42.3 53.8 50 43.5 50 32V18L32 10Z" fill="#FBE6D6" stroke="#1B4332" stroke-width="2.4" stroke-linejoin="round"/>
+                                    <circle cx="32" cy="32" r="9" stroke="#D97706" stroke-width="2.6"/>
+                                    <line x1="25.5" y1="25.5" x2="38.5" y2="38.5" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-forest-800 mb-2">Combate al Tráfico Ilegal</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Patrullaje comunitario con tecnología de monitoreo satelital, cámaras trampa y talleres educativos en escuelas rurales para erradicar la caza furtiva.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gray-100 space-y-2 text-xs text-gray-700">
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-forest-600"></i> <span>120 guardaparques comunitarios activos</span></div>
+                            <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-forest-600"></i> <span>Línea anónima de denuncia 24/7</span></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Banner de cierre de misión -->
+                <div class="bg-forest-800 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold">¿Quieres conocer a los animales que hoy están bajo nuestro cuidado?</h3>
+                        <p class="text-sm text-forest-100 mt-1">Explora nuestro programa de especies prioritarias y apadrina su recuperación.</p>
+                    </div>
+                    <button type="button" onclick="navigateTo('especies')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm shrink-0 transition-colors">
+                        Ver Especies en Peligro
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= VISTA 3: ESPECIES EN PELIGRO ================= -->
+        <section id="view-especies" class="view-section hidden py-12 sm:py-16 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado centrado + Filtros interactivos -->
+                <div class="text-center mb-10 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Programas Prioritarios</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-forest-800 tracking-tight">Especies en Peligro que Protegemos</h1>
+                    <p class="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto">
+                        Conoce el hábitat, estado de conservación y amenazas de cada especie. Al apadrinar, financias directamente su alimentación, atención veterinaria y resguardo.
+                    </p>
+
+                    <!-- Botones de filtro por categoría -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+                        <button type="button" onclick="filterSpecies('all', this)" class="species-filter active px-4 py-2 rounded-full text-xs font-bold bg-forest-700 text-white shadow-xs transition-all">Todas (6)</button>
+                        <button type="button" onclick="filterSpecies('felinos', this)" class="species-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-gray-700 hover:bg-forest-50 border border-gray-200 transition-all">Felinos</button>
+                        <button type="button" onclick="filterSpecies('mamiferos', this)" class="species-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-gray-700 hover:bg-forest-50 border border-gray-200 transition-all">Mamíferos</button>
+                        <button type="button" onclick="filterSpecies('marinos', this)" class="species-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-gray-700 hover:bg-forest-50 border border-gray-200 transition-all">Marinos</button>
+                        <button type="button" onclick="filterSpecies('aves', this)" class="species-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-gray-700 hover:bg-forest-50 border border-gray-200 transition-all">Aves</button>
+                    </div>
+                </div>
+
+                <!-- Grid de 6 Tarjetas Detalladas de Especies -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="species-grid">
+                    
+                    <!-- 1. Jaguar -->
+                    <article class="species-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-category="felinos">
+                        <div class="relative h-60 overflow-hidden bg-forest-900">
+                            <img src="https://images.unsplash.com/photo-1551969014-7d2c4cddf0b6?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Jaguar en la selva" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x450/1B4332/FAF8F5?text=Jaguar'">
+                            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent"></div>
+                            <span class="absolute top-3.5 left-4 text-white font-bold text-lg drop-shadow">Jaguar</span>
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-red-600 text-white shadow">
+                                Críticamente amenazado
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-forest-600 italic">Panthera onca</span>
+                                    <span class="bg-forest-50 text-forest-800 font-bold px-2.5 py-0.5 rounded-md">Población: ~173,000</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Resguardamos corredores selváticos vitales para evitar la fragmentación de su territorio y prevenir conflictos con comunidades rurales.
+                                </p>
+                                <div class="bg-cream rounded-xl p-3 text-xs space-y-1 text-gray-700">
+                                    <p><strong class="text-forest-800">Hábitat:</strong> Selvas tropicales y bosques húmedos</p>
+                                    <p><strong class="text-terracotta-600">Amenaza:</strong> Deforestación y caza furtiva</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDonationModal('Apadrinar: Jaguar', 35)" 
+                                    class="w-full py-3 px-4 rounded-xl bg-forest-700 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Apadrinar Especie ($35/mes)</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 2. Tortuga Marina -->
+                    <article class="species-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-category="marinos">
+                        <div class="relative h-60 overflow-hidden bg-forest-900">
+                            <img src="https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Tortuga Marina nadando en el océano" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x450/2D6A4F/FAF8F5?text=Tortuga+Marina'">
+                            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent"></div>
+                            <span class="absolute top-3.5 left-4 text-white font-bold text-lg drop-shadow">Tortuga Marina</span>
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-red-600 text-white shadow">
+                                En peligro
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-forest-600 italic">Chelonia mydas</span>
+                                    <span class="bg-forest-50 text-forest-800 font-bold px-2.5 py-0.5 rounded-md">Nidos protegidos: 420+</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Patrullamos playas de anidación día y noche, rescatamos ejemplares atrapados en redes fantasma y limpiamos ecosistemas costeros.
+                                </p>
+                                <div class="bg-cream rounded-xl p-3 text-xs space-y-1 text-gray-700">
+                                    <p><strong class="text-forest-800">Hábitat:</strong> Arrecifes coralinos y playas tropicales</p>
+                                    <p><strong class="text-terracotta-600">Amenaza:</strong> Plásticos marinos y pesca incidental</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDonationModal('Apadrinar: Tortuga Marina', 25)" 
+                                    class="w-full py-3 px-4 rounded-xl bg-forest-700 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Apadrinar Especie ($25/mes)</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 3. Elefante -->
+                    <article class="species-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-category="mamiferos">
+                        <div class="relative h-60 overflow-hidden bg-forest-900">
+                            <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Elefante en reserva protegida" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x450/1B4332/FAF8F5?text=Elefante'">
+                            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent"></div>
+                            <span class="absolute top-3.5 left-4 text-white font-bold text-lg drop-shadow">Elefante</span>
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-gray-900 shadow">
+                                Vulnerable
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-forest-600 italic">Loxodonta africana</span>
+                                    <span class="bg-forest-50 text-forest-800 font-bold px-2.5 py-0.5 rounded-md">Población: ~415,000</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Rehabilitamos crías huérfanas y financiamos unidades especializadas de guardaparques dedicadas a proteger las rutas migratorias.
+                                </p>
+                                <div class="bg-cream rounded-xl p-3 text-xs space-y-1 text-gray-700">
+                                    <p><strong class="text-forest-800">Hábitat:</strong> Sabanas, bosques abiertos y humedales</p>
+                                    <p><strong class="text-terracotta-600">Amenaza:</strong> Caza por marfil y pérdida de territorio</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDonationModal('Apadrinar: Elefante', 45)" 
+                                    class="w-full py-3 px-4 rounded-xl bg-forest-700 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Apadrinar Especie ($45/mes)</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 4. Guacamaya Roja -->
+                    <article class="species-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-category="aves">
+                        <div class="relative h-60 overflow-hidden bg-forest-900">
+                            <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Guacamaya Roja en libertad" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x450/D97706/FAF8F5?text=Guacamaya+Roja'">
+                            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent"></div>
+                            <span class="absolute top-3.5 left-4 text-white font-bold text-lg drop-shadow">Guacamaya Roja</span>
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-red-600 text-white shadow">
+                                En peligro
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-forest-600 italic">Ara macao</span>
+                                    <span class="bg-forest-50 text-forest-800 font-bold px-2.5 py-0.5 rounded-md">Aves liberadas: 340+</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Rescatamos aves víctimas del comercio ilegal de mascotas y entrenamos su vuelo libre en aviarios de aclimatación antes de liberarlas.
+                                </p>
+                                <div class="bg-cream rounded-xl p-3 text-xs space-y-1 text-gray-700">
+                                    <p><strong class="text-forest-800">Hábitat:</strong> Dosel de bosques húmedos neotropicales</p>
+                                    <p><strong class="text-terracotta-600">Amenaza:</strong> Saqueo de nidos y tráfico ilegal</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDonationModal('Apadrinar: Guacamaya Roja', 30)" 
+                                    class="w-full py-3 px-4 rounded-xl bg-forest-700 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Apadrinar Especie ($30/mes)</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 5. Oso de Anteojos -->
+                    <article class="species-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-category="mamiferos">
+                        <div class="relative h-60 overflow-hidden bg-forest-900">
+                            <img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Oso de Anteojos en bosque de niebla" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x450/1B4332/FAF8F5?text=Oso+de+Anteojos'">
+                            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent"></div>
+                            <span class="absolute top-3.5 left-4 text-white font-bold text-lg drop-shadow">Oso de Anteojos</span>
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-gray-900 shadow">
+                                Vulnerable
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-forest-600 italic">Tremarctos ornatus</span>
+                                    <span class="bg-forest-50 text-forest-800 font-bold px-2.5 py-0.5 rounded-md">Población: ~18,000</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Protegemos los páramos y bosques de niebla andinos donde habita el único oso nativo de Sudamérica, vital regenerador de los bosques.
+                                </p>
+                                <div class="bg-cream rounded-xl p-3 text-xs space-y-1 text-gray-700">
+                                    <p><strong class="text-forest-800">Hábitat:</strong> Bosques nublados y páramos andinos</p>
+                                    <p><strong class="text-terracotta-600">Amenaza:</strong> Expansión agrícola y fragmentación</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDonationModal('Apadrinar: Oso de Anteojos', 40)" 
+                                    class="w-full py-3 px-4 rounded-xl bg-forest-700 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Apadrinar Especie ($40/mes)</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 6. Delfín Rosado -->
+                    <article class="species-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-category="marinos">
+                        <div class="relative h-60 overflow-hidden bg-forest-900">
+                            <img src="https://images.unsplash.com/photo-1570481662006-a3a1374699e8?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Delfín Rosado en reserva fluvial" 
+                                 class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                                 onerror="this.src='https://placehold.co/600x450/2D6A4F/FAF8F5?text=Delfin+Rosado'">
+                            <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent"></div>
+                            <span class="absolute top-3.5 left-4 text-white font-bold text-lg drop-shadow">Delfín Rosado</span>
+                            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-red-600 text-white shadow">
+                                En peligro
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-forest-600 italic">Inia geoffrensis</span>
+                                    <span class="bg-forest-50 text-forest-800 font-bold px-2.5 py-0.5 rounded-md">Ríos vigilados: 14</span>
+                                </div>
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Monitoreamos la calidad del agua y rescatamos ejemplares varados durante épocas de sequía extrema en cuencas amazónicas y del Orinoco.
+                                </p>
+                                <div class="bg-cream rounded-xl p-3 text-xs space-y-1 text-gray-700">
+                                    <p><strong class="text-forest-800">Hábitat:</strong> Cuencas fluviales amazónicas y humedales</p>
+                                    <p><strong class="text-terracotta-600">Amenaza:</strong> Contaminación por mercurio y sequías</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="openDonationModal('Apadrinar: Delfín Rosado', 35)" 
+                                    class="w-full py-3 px-4 rounded-xl bg-forest-700 hover:bg-terracotta-500 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Apadrinar Especie ($35/mes)</span>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISTA 4: CÓMO AYUDAR ================= -->
+        <section id="view-ayudar" class="view-section hidden py-12 sm:py-16 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Tu Aporte Transforma</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-forest-800 mt-1">Cómo Ayudar a Nuestra Causa</h1>
+                    <p class="text-sm sm:text-base text-gray-600 mt-2">
+                        El 100% de las donaciones se destina directamente a atención veterinaria, alimentación y vigilancia de reservas naturales.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Calculadora Interactiva de Donación + Formulario Directo (7 cols) -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-gray-200/80 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                                <h2 class="text-xl font-bold text-forest-800">Calculadora de Donación e Impacto</h2>
+                                <!-- Selector Frecuencia -->
+                                <div class="inline-flex bg-cream p-1 rounded-lg border border-gray-200">
+                                    <button type="button" id="freq-once" onclick="setFrequency('Donación Única')" class="px-3.5 py-1.5 rounded-md text-xs font-bold bg-forest-700 text-white transition-all">Donación Única</button>
+                                    <button type="button" id="freq-monthly" onclick="setFrequency('Mensual')" class="px-3.5 py-1.5 rounded-md text-xs font-semibold text-gray-600 hover:text-forest-800 transition-all">Mensual</button>
+                                </div>
+                            </div>
+
+                            <!-- Botones de Monto + Monto Libre -->
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+                                <button type="button" onclick="selectAmount(15, this)" class="amount-btn py-3 px-3 rounded-xl border-2 border-gray-200 bg-white font-bold text-base text-forest-800 hover:border-terracotta-500 transition-all">$15</button>
+                                <button type="button" onclick="selectAmount(35, this)" class="amount-btn py-3 px-3 rounded-xl border-2 border-gray-200 bg-white font-bold text-base text-forest-800 hover:border-terracotta-500 transition-all">$35</button>
+                                <button type="button" onclick="selectAmount(50, this)" class="amount-btn active py-3 px-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-500 font-bold text-base text-white shadow-sm transition-all">$50</button>
+                                <button type="button" onclick="selectAmount(100, this)" class="amount-btn py-3 px-3 rounded-xl border-2 border-gray-200 bg-white font-bold text-base text-forest-800 hover:border-terracotta-500 transition-all">$100</button>
+                                <div class="col-span-2 sm:col-span-1 relative">
+                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">$</span>
+                                    <input type="number" id="custom-amount-input" min="5" placeholder="Otro" 
+                                           oninput="handleCustomAmount(this.value)"
+                                           class="w-full h-full py-3 pl-6 pr-2 rounded-xl border-2 border-gray-200 bg-white font-bold text-sm text-forest-800 focus:border-terracotta-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Impacto Dinámico -->
+                            <div class="bg-cream rounded-xl p-5 border border-forest-100 mb-6 flex items-start gap-4">
+                                <div id="impact-icon" class="w-11 h-11 rounded-xl bg-forest-700 text-white flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-kit-medical"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-terracotta-500 mb-1">
+                                        Impacto de $<span id="impact-amount-text">50</span> USD (<span id="impact-freq-text">Donación Única</span>):
+                                    </p>
+                                    <p id="impact-desc-text" class="text-sm text-gray-700 leading-relaxed">
+                                        Financia un kit completo de atención veterinaria de emergencia, antibióticos y sueros para fauna rescatada de incendios o tráfico ilegal.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Formulario Rápido de Confirmación de Donación -->
+                            <form id="inline-donation-form" class="space-y-4 pt-2 border-t border-gray-100">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Nombre Completo</label>
+                                        <input type="text" id="inline-donor-name" required placeholder="Ej. Carlos Mendoza" 
+                                               class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Correo Electrónico</label>
+                                        <input type="email" id="inline-donor-email" required placeholder="carlos@ejemplo.com" 
+                                               class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                                    </div>
+                                </div>
+                                <button type="submit" 
+                                        class="w-full py-3.5 px-6 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-heart"></i>
+                                    <span>Confirmar Aporte de $<span id="cta-amount-text">50</span> USD</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Otras Formas de Participar (5 cols) -->
+                    <div class="lg:col-span-5 flex flex-col gap-5">
+                        <!-- Opción 1: Apadrinamiento -->
+                        <div class="bg-white rounded-2xl p-6 border border-gray-200/80 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-10 h-10 rounded-lg bg-terracotta-50 text-terracotta-500 flex items-center justify-center">
+                                        <i class="fa-solid fa-paw"></i>
+                                    </div>
+                                    <h3 class="text-base font-bold text-forest-800">Apadrinamiento de Especies</h3>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-3">
+                                    Recibe certificados oficiales y reportes trimestrales con fotografías del ejemplar que estás ayudando a rehabilitar.
+                                </p>
+                            </div>
+                            <button type="button" onclick="navigateTo('especies')" 
+                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-forest-50 hover:bg-forest-700 text-forest-800 hover:text-white font-bold text-xs transition-colors">
+                                <span>Elegir Especie para Apadrinar</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Opción 2: Voluntariado -->
+                        <div class="bg-forest-800 text-white rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-10 h-10 rounded-lg bg-white/10 text-terracotta-400 flex items-center justify-center">
+                                        <i class="fa-solid fa-people-group"></i>
+                                    </div>
+                                    <h3 class="text-base font-bold">Voluntariado en Campo</h3>
+                                </div>
+                                <p class="text-xs sm:text-sm text-forest-100 leading-relaxed mb-3">
+                                    Únete a nuestras jornadas de reforestación, monitoreo de nidos de tortuga y educación ambiental en comunidades locales.
+                                </p>
+                            </div>
+                            <button type="button" onclick="goToContactWithReason('Voluntariado')" 
+                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-white text-forest-800 hover:bg-forest-50 font-bold text-xs transition-colors">
+                                <span>Postularme como Voluntario</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Opción 3: Alianzas Corporativas -->
+                        <div class="bg-terracotta-50 border border-terracotta-400/30 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="w-10 h-10 rounded-lg bg-terracotta-500 text-white flex items-center justify-center">
+                                        <i class="fa-solid fa-building"></i>
+                                    </div>
+                                    <h3 class="text-base font-bold text-forest-800">Alianzas Corporativas</h3>
+                                </div>
+                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mb-3">
+                                    Compensa la huella ecológica de tu empresa patrocinando hectáreas de reserva natural con reportes certificados de impacto.
+                                </p>
+                            </div>
+                            <button type="button" onclick="goToContactWithReason('Donaciones y alianzas')" 
+                                    class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-forest-800 hover:bg-forest-900 text-white font-bold text-xs transition-colors">
+                                <span>Solicitar Alianza Empresarial</span>
+                                <i class="fa-solid fa-tree"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISTA 5: NOTICIAS ================= -->
+        <section id="view-noticias" class="view-section hidden py-12 sm:py-16 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Actualidad y Rescates</span>
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-forest-800 mt-1">Noticias y Reportes de Campo</h1>
+                    </div>
+                    <!-- Filtros de Noticias -->
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="filterNews('all', this)" class="news-filter active px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest-700 text-white transition-all">Todas</button>
+                        <button type="button" onclick="filterNews('rescates', this)" class="news-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:bg-forest-50 transition-all">Rescates</button>
+                        <button type="button" onclick="filterNews('habitat', this)" class="news-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:bg-forest-50 transition-all">Hábitat</button>
+                        <button type="button" onclick="filterNews('logros', this)" class="news-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:bg-forest-50 transition-all">Logros Legales</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="news-grid">
+                    <!-- Noticia 1 -->
+                    <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-news-cat="rescates">
+                        <div class="h-52 overflow-hidden bg-forest-100">
+                            <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Liberación de fauna en reserva" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/600x400/1B4332/FAF8F5?text=Liberacion+Fauna'">
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                                    <span class="font-bold text-terracotta-500">RESCATE EXITOSO</span>
+                                    <span>&bull;</span>
+                                    <span>Hace 3 días</span>
+                                </div>
+                                <h3 class="text-base font-bold text-forest-800 mb-2 leading-snug">
+                                    Regreso a la libertad: 18 aves exóticas vuelven a su bosque tras 6 meses de rehabilitación
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    Luego de superar un riguroso proceso de fortalecimiento de vuelo y dieta silvestre, el grupo fue liberado en la Reserva El Bosque.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openNewsModal(0)" 
+                                    class="text-xs font-bold text-forest-700 hover:text-terracotta-500 inline-flex items-center gap-1.5 transition-colors">
+                                <span>Leer artículo completo</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Noticia 2 -->
+                    <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-news-cat="rescates">
+                        <div class="h-52 overflow-hidden bg-forest-100">
+                            <img src="https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Tortugas neonatas rumbo al mar" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/600x400/2D6A4F/FAF8F5?text=Tortugas+Marinas'">
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                                    <span class="font-bold text-forest-600">VIDA MARINA</span>
+                                    <span>&bull;</span>
+                                    <span>Hace 1 semana</span>
+                                </div>
+                                <h3 class="text-base font-bold text-forest-800 mb-2 leading-snug">
+                                    Récord histórico: más de 4,500 neonatos de tortuga marina protegidos esta temporada
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    Gracias a las patrullas nocturnas de voluntarios y biólogos marinos, logramos resguardar 62 nidos frente a depredadores y saqueo.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openNewsModal(1)" 
+                                    class="text-xs font-bold text-forest-700 hover:text-terracotta-500 inline-flex items-center gap-1.5 transition-colors">
+                                <span>Leer artículo completo</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Noticia 3 -->
+                    <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-news-cat="habitat">
+                        <div class="h-52 overflow-hidden bg-forest-100">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Reforestación de corredores biológicos" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/600x400/1B4332/FAF8F5?text=Reforestacion'">
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                                    <span class="font-bold text-terracotta-500">HÁBITAT</span>
+                                    <span>&bull;</span>
+                                    <span>Hace 2 semanas</span>
+                                </div>
+                                <h3 class="text-base font-bold text-forest-800 mb-2 leading-snug">
+                                    Ampliamos en 1,200 hectáreas el corredor biológico protegido para el jaguar
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    Cámaras trampa confirmaron la presencia de tres nuevos ejemplares transitando de forma segura entre áreas conectadas.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openNewsModal(2)" 
+                                    class="text-xs font-bold text-forest-700 hover:text-terracotta-500 inline-flex items-center gap-1.5 transition-colors">
+                                <span>Leer artículo completo</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Noticia 4 -->
+                    <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/80 flex flex-col card-elevate" data-news-cat="logros">
+                        <div class="h-52 overflow-hidden bg-forest-100">
+                            <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Declaratoria de área protegida" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.src='https://placehold.co/600x400/1B4332/FAF8F5?text=Logros+Legales'">
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                                    <span class="font-bold text-forest-600">LOGRO LEGAL</span>
+                                    <span>&bull;</span>
+                                    <span>Hace 3 semanas</span>
+                                </div>
+                                <h3 class="text-base font-bold text-forest-800 mb-2 leading-snug">
+                                    Nueva ley endurece sanciones contra el tráfico de fauna silvestre gracias a nuestra coalición
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                    Tras dos años de asesoría técnica y respaldo ciudadano, se aprobó la normativa que blinda 34 humedales estratégicos.
+                                </p>
+                            </div>
+                            <button type="button" onclick="openNewsModal(3)" 
+                                    class="text-xs font-bold text-forest-700 hover:text-terracotta-500 inline-flex items-center gap-1.5 transition-colors">
+                                <span>Leer artículo completo</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VISTA 6: CONTACTO (APARTADO COMPLETO Y DEDICADO) ================= -->
+        <section id="view-contacto" class="view-section hidden py-12 sm:py-16 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                
+                <!-- Encabezado de Sección -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Atención Directa y Emergencias</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-forest-800 mt-1">Contacto y Rescate de Fauna</h1>
+                    <p class="text-sm sm:text-base text-gray-600 mt-2">
+                        Comunícate con nuestro equipo veterinario, administrativo o de voluntariado. Estamos listos para escucharte y actuar.
+                    </p>
+                </div>
+
+                <!-- Alerta Destacada: Línea de Emergencia 24/7 -->
+                <div class="bg-gradient-to-r from-terracotta-600 to-terracotta-500 text-white rounded-2xl p-6 sm:p-7 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-start sm:items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0 animate-pulse">
+                            <i class="fa-solid fa-truck-medical"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-white text-terracotta-600 font-extrabold text-[11px] uppercase tracking-wider mb-1">
+                                Emergencia Fauna Silvestre 24/7
+                            </span>
+                            <h2 class="text-lg sm:text-xl font-extrabold leading-tight">
+                                ¿Encontraste un animal silvestre herido o presenciaste tráfico ilegal?
+                            </h2>
+                            <p class="text-xs sm:text-sm text-white/90 mt-1">
+                                No intentes manipular especies peligrosas. Envíanos la ubicación exacta o llama de inmediato a nuestra unidad móvil.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+                        <a href="tel:+576065550192" class="px-5 py-3 rounded-xl bg-white text-terracotta-600 hover:bg-cream font-extrabold text-sm text-center shadow transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+57 (606) 555-0192</span>
+                        </a>
+                        <button type="button" onclick="selectEmergencyReport()" class="px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm text-center transition-colors">
+                            Reportar en Formulario
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Principal de Contacto: Formulario (7 cols) + Información de Sedes y Mapa (5 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Formulario de Contacto Interactivo (7 cols) -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200/80">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                            <div class="w-10 h-10 rounded-full bg-forest-50 p-0.5 border border-forest-100 shrink-0">
+                                <svg class="w-full h-full" viewBox="0 0 400 400">
+                                    <use href="#fsv-official-logo"></use>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-forest-800">Envíanos un Mensaje</h3>
+                                <p class="text-xs text-gray-500">Tiempo promedio de respuesta: menos de 2 horas hábiles.</p>
+                            </div>
+                        </div>
+
+                        <form id="contact-page-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-name" class="block text-xs font-bold uppercase text-gray-600 mb-1">Nombre Completo *</label>
+                                    <input type="text" id="contact-name" required placeholder="Ej. Laura Gómez" 
+                                           class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="contact-email" class="block text-xs font-bold uppercase text-gray-600 mb-1">Correo Electrónico *</label>
+                                    <input type="email" id="contact-email" required placeholder="laura@ejemplo.com" 
+                                           class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="contact-phone" class="block text-xs font-bold uppercase text-gray-600 mb-1">Teléfono / WhatsApp *</label>
+                                    <input type="tel" id="contact-phone" required placeholder="+57 300 000 0000" 
+                                           class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="contact-reason" class="block text-xs font-bold uppercase text-gray-600 mb-1">Motivo de Consulta *</label>
+                                    <select id="contact-reason" required 
+                                            class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm font-medium text-gray-800">
+                                        <option value="Reporte de fauna en peligro">Reporte de fauna en peligro</option>
+                                        <option value="Voluntariado">Voluntariado</option>
+                                        <option value="Donaciones y alianzas">Donaciones y alianzas</option>
+                                        <option value="Prensa">Prensa</option>
+                                        <option value="Consulta general" selected>Consulta general</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="contact-message" class="block text-xs font-bold uppercase text-gray-600 mb-1">Mensaje o Detalles del Reporte *</label>
+                                <textarea id="contact-message" rows="5" required placeholder="Describe tu consulta, propuesta de alianza o la ubicación y estado del animal silvestre..." 
+                                          class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" 
+                                    class="w-full py-3.5 px-6 rounded-xl bg-forest-700 hover:bg-forest-800 text-white font-bold text-sm uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Enviar Mensaje a la Fundación</span>
+                            </button>
+                        </form>
+
+                        <!-- Confirmación Visual Integrada tras Enviar -->
+                        <div id="contact-confirmation-banner" class="hidden mt-5 p-4 rounded-xl bg-forest-50 border border-forest-200 text-forest-800 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-forest-700 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm">
+                                <p class="font-bold" id="contact-confirm-title">¡Mensaje recibido correctamente!</p>
+                                <p class="text-gray-600 mt-0.5" id="contact-confirm-desc">Nuestro equipo de coordinación revisará tu solicitud y se pondrá en contacto contigo a la brevedad.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas de Información Directa y Mapa Estilizado de Reservas (5 cols) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        
+                        <!-- Tarjeta Sede Central y Centro de Rescate -->
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200/80 space-y-4">
+                            <h3 class="text-base font-bold text-forest-800 flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-terracotta-500"></i>
+                                <span>Sede Central y Centro de Rescate</span>
+                            </h3>
+                            <div class="space-y-3 text-xs sm:text-sm text-gray-600">
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-building text-forest-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Reserva Natural El Bosque - Km 14 Vía Reserva</p>
+                                        <p>Eje Cafetero / Corredor Andino-Amazónico, Colombia</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-clock text-forest-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Horarios de Atención</p>
+                                        <p>Oficinas y Visitas Guiadas: Lunes a Sábado, 8:00 a.m. – 5:00 p.m.</p>
+                                        <p class="text-terracotta-600 font-semibold">Rescate Veterinario: 24 horas / 365 días</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-envelope text-forest-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Correo Institucional</p>
+                                        <p>contacto@salvemosvidas.org</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fa-solid fa-phone text-forest-600 mt-1"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Teléfonos</p>
+                                        <p>Administración: +57 (606) 555-0140 | Urgencias: +57 (606) 555-0192</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Redes Sociales -->
+                            <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-gray-500 uppercase">Síguenos</span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="showToast('Instagram Oficial', '@FundacionSalvemosVidas — Compartimos rescates diarios.')" class="w-9 h-9 rounded-lg bg-cream hover:bg-forest-700 text-forest-800 hover:text-white flex items-center justify-center transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></button>
+                                    <button type="button" onclick="showToast('Facebook Oficial', 'Fundación Salvemos Vidas — Únete a nuestra comunidad.')" class="w-9 h-9 rounded-lg bg-cream hover:bg-forest-700 text-forest-800 hover:text-white flex items-center justify-center transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></button>
+                                    <button type="button" onclick="showToast('YouTube Oficial', 'Documentales de liberación y educación ambiental.')" class="w-9 h-9 rounded-lg bg-cream hover:bg-forest-700 text-forest-800 hover:text-white flex items-center justify-center transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mapa Visual Estilizado de Ubicación de Reservas y Centros de Rescate -->
+                        <div class="bg-forest-900 rounded-2xl p-5 text-white shadow-sm overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-map-location-dot text-terracotta-400"></i>
+                                    <span>Red de Centros de Rescate y Reservas</span>
+                                </h4>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-forest-700 text-forest-100">3 Estaciones</span>
+                            </div>
+
+                            <!-- Ilustración Cartográfica SVG Estilizada -->
+                            <div class="relative rounded-xl overflow-hidden bg-forest-800 border border-forest-700 h-48">
+                                <svg viewBox="0 0 400 200" class="w-full h-full">
+                                    <!-- Fondo topográfico -->
+                                    <rect width="400" height="200" fill="#143326"/>
+                                    <path d="M 0,140 Q 90,110 180,145 T 400,130 L 400,200 L 0,200 Z" fill="#1B4332"/>
+                                    <path d="M 0,55 Q 120,85 230,45 T 400,65" fill="none" stroke="#2D6A4F" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <!-- Río / Cuenca -->
+                                    <path d="M 30,195 C 90,150 150,120 220,95 C 280,75 330,40 385,10" fill="none" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/>
+                                    
+                                    <!-- Marcador 1: Sede Central -->
+                                    <g transform="translate(135, 105)">
+                                        <circle cx="0" cy="0" r="14" fill="#D97706" fill-opacity="0.25"/>
+                                        <circle cx="0" cy="0" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+                                        <rect x="10" y="-12" width="112" height="22" rx="6" fill="#FFFFFF"/>
+                                        <text x="16" y="2" fill="#1B4332" font-family="Inter, sans-serif" font-weight="800" font-size="9.5">Sede Central & Clínica</text>
+                                    </g>
+
+                                    <!-- Marcador 2: Reserva Jaguar -->
+                                    <g transform="translate(265, 58)">
+                                        <circle cx="0" cy="0" r="12" fill="#6A994E" fill-opacity="0.3"/>
+                                        <circle cx="0" cy="0" r="5.5" fill="#6A994E" stroke="#FFFFFF" stroke-width="2"/>
+                                        <rect x="-112" y="-26" width="104" height="20" rx="6" fill="#1B4332" stroke="#6A994E" stroke-width="1"/>
+                                        <text x="-105" y="-13" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="9">Corredor del Jaguar</text>
+                                    </g>
+
+                                    <!-- Marcador 3: Estación Costera Tortugas -->
+                                    <g transform="translate(80, 152)">
+                                        <circle cx="0" cy="0" r="12" fill="#6A994E" fill-opacity="0.3"/>
+                                        <circle cx="0" cy="0" r="5.5" fill="#6A994E" stroke="#FFFFFF" stroke-width="2"/>
+                                        <rect x="10" y="-10" width="114" height="20" rx="6" fill="#1B4332" stroke="#6A994E" stroke-width="1"/>
+                                        <text x="16" y="3" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="9">Estación Tortuga Marina</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <p class="text-[11px] text-forest-100/80 mt-2.5">
+                                Cobertura operativa en corredores de selva tropical, bosque nublado y playas de anidación.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= PIE DE PÁGINA (FOOTER) PRESENTE EN TODAS LAS VISTAS ================= -->
+    <footer class="bg-forest-900 text-forest-100 pt-14 pb-9 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-forest-800">
+                
+                <!-- Columna 1 (4 cols): Logotipo Oficial + Descripción -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-full bg-white p-1 shadow-md overflow-hidden shrink-0">
+                            <svg class="w-full h-full" viewBox="0 0 400 400" role="img" aria-label="Logo Fundación Salvemos Vidas">
+                                <use href="#fsv-official-logo"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-white text-base tracking-tight leading-tight">FUNDACIÓN<br>SALVEMOS VIDAS</h3>
+                            <p class="text-xs text-terracotta-400 font-medium mt-0.5">Conservación y Rescate Animal</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-forest-100/80 leading-relaxed">
+                        Protección de fauna en peligro de extinción, rehabilitación veterinaria y restauración de reservas naturales.
+                    </p>
+                    <div class="space-y-1.5 text-xs text-forest-100/80 pt-1">
+                        <p><i class="fa-solid fa-phone text-terracotta-400 mr-2"></i> Línea de Rescate 24/7: +57 (606) 555-0192</p>
+                        <p><i class="fa-solid fa-envelope text-terracotta-400 mr-2"></i> contacto@salvemosvidas.org</p>
+                    </div>
+                </div>
+
+                <!-- Columna 2 (2 cols): Navegación por Apartados -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Apartados</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button type="button" onclick="navigateTo('inicio')" class="hover:text-terracotta-400 transition-colors">Inicio</button></li>
+                        <li><button type="button" onclick="navigateTo('mision')" class="hover:text-terracotta-400 transition-colors">Nuestra Misión</button></li>
+                        <li><button type="button" onclick="navigateTo('especies')" class="hover:text-terracotta-400 transition-colors">Especies en Peligro</button></li>
+                        <li><button type="button" onclick="navigateTo('ayudar')" class="hover:text-terracotta-400 transition-colors">Cómo Ayudar</button></li>
+                        <li><button type="button" onclick="navigateTo('noticias')" class="hover:text-terracotta-400 transition-colors">Noticias</button></li>
+                        <li><button type="button" onclick="navigateTo('contacto')" class="hover:text-terracotta-400 transition-colors">Contacto</button></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3 (2 cols): Apadrinar -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Apadrinar</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button type="button" onclick="openDonationModal('Apadrinar: Jaguar', 35)" class="hover:text-terracotta-400 transition-colors text-left">Jaguar</button></li>
+                        <li><button type="button" onclick="openDonationModal('Apadrinar: Tortuga Marina', 25)" class="hover:text-terracotta-400 transition-colors text-left">Tortuga Marina</button></li>
+                        <li><button type="button" onclick="openDonationModal('Apadrinar: Elefante', 45)" class="hover:text-terracotta-400 transition-colors text-left">Elefante</button></li>
+                        <li><button type="button" onclick="openDonationModal('Apadrinar: Guacamaya Roja', 30)" class="hover:text-terracotta-400 transition-colors text-left">Guacamaya Roja</button></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4 (4 cols): Boletín Informativo -->
+                <div class="lg:col-span-4">
+                    <div class="bg-forest-800/80 p-6 rounded-2xl border border-forest-700/60 space-y-3">
+                        <h4 class="text-white font-bold text-base">Boletín de Rescates</h4>
+                        <p class="text-xs text-forest-100/80 leading-relaxed">
+                            Suscríbete para recibir historias de liberación, reportes de campo y oportunidades de voluntariado.
+                        </p>
+                        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2 pt-1">
+                            <input type="email" required placeholder="Tu correo electrónico" 
+                                   class="flex-1 px-3.5 py-2.5 rounded-lg text-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                            <button type="submit" 
+                                    class="px-5 py-2.5 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-xs uppercase tracking-wider transition-colors shrink-0">
+                                Unirme
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-7 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-forest-100/60">
+                <p>&copy; 2026 Fundación Salvemos Vidas. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="navigateTo('contacto')" class="hover:text-white transition-colors">Línea de Rescate 24/7</button>
+                    <span>&bull;</span>
+                    <button type="button" onclick="navigateTo('mision')" class="hover:text-white transition-colors">Transparencia</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL INTERACTIVO DE DONACIÓN / APADRINAMIENTO ================= -->
+    <div id="donation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-900/75 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-gray-200">
+            <div class="bg-forest-800 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white p-0.5 shrink-0 overflow-hidden">
+                        <svg class="w-full h-full" viewBox="0 0 400 400">
+                            <use href="#fsv-official-logo"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base leading-tight">Completar Aporte</h3>
+                        <p class="text-xs text-forest-100">Fundación Salvemos Vidas</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDonationModal()" aria-label="Cerrar" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="modal-donation-form" class="p-6 space-y-4">
+                <div class="bg-cream p-4 rounded-xl border border-gray-200 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase text-gray-500 block">Programa</span>
+                        <span id="modal-concept" class="font-bold text-forest-800 text-sm">Donación General</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[11px] font-bold uppercase text-gray-500 block">Monto (USD)</span>
+                        <div class="flex items-center justify-end gap-1">
+                            <span class="font-bold text-terracotta-500 text-base">$</span>
+                            <input type="number" id="modal-amount" min="5" value="50" required 
+                                   class="w-20 font-extrabold text-terracotta-500 text-lg bg-white border border-gray-300 rounded-lg px-2 py-0.5 text-right focus:outline-none focus:border-terracotta-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Nombre Completo (para certificado)</label>
+                    <input type="text" id="donor-name" required placeholder="Ej. Sofía Martínez" 
+                           class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-600 mb-1">Correo Electrónico</label>
+                    <input type="email" id="donor-email" required placeholder="sofia@ejemplo.com" 
+                           class="w-full px-3.5 py-2.5 rounded-lg bg-cream border border-gray-200 focus:border-forest-600 focus:bg-white focus:outline-none text-sm">
+                </div>
+
+                <button type="submit" 
+                        class="w-full py-3.5 px-5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm uppercase tracking-wider shadow transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Confirmar Donación</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL DE LECTURA COMPLETA DE NOTICIA ================= -->
+    <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-900/75 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gray-200 max-h-[90vh] flex flex-col">
+            <div class="relative h-56 bg-forest-900 shrink-0">
+                <img id="news-modal-img" src="" alt="Noticia" class="w-full h-full object-cover">
+                <button type="button" onclick="closeNewsModal()" aria-label="Cerrar noticia" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="news-modal-tag" class="absolute bottom-4 left-6 px-3 py-1 rounded-full bg-terracotta-500 text-white font-bold text-xs uppercase tracking-wider"></span>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-4">
+                <p id="news-modal-date" class="text-xs font-semibold text-gray-400"></p>
+                <h3 id="news-modal-title" class="text-xl sm:text-2xl font-extrabold text-forest-800 leading-snug"></h3>
+                <div id="news-modal-body" class="text-sm text-gray-700 leading-relaxed space-y-3"></div>
+                <div class="pt-4 border-t border-gray-100 flex justify-between items-center">
+                    <button type="button" onclick="closeNewsModal(); navigateTo('ayudar');" class="px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-xs transition-colors">
+                        Apoyar estos Rescates
+                    </button>
+                    <button type="button" onclick="closeNewsModal()" class="px-4 py-2 rounded-xl bg-cream hover:bg-gray-200 text-gray-700 font-semibold text-xs transition-colors">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= NOTIFICACIÓN VISUAL TOAST (SIN ALERT) ================= -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-forest-800 text-white px-5 py-4 rounded-xl shadow-2xl border border-forest-600 flex items-start gap-3">
+        <div class="w-7 h-7 rounded-full bg-terracotta-500 flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-check text-xs"></i>
+        </div>
+        <div class="flex-1">
+            <h4 id="toast-title" class="font-bold text-sm">¡Gracias por tu apoyo!</h4>
+            <p id="toast-text" class="text-xs text-forest-100 mt-1 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="hideToast()" class="text-forest-100 hover:text-white">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- ================= SCRIPTS DE NAVEGACIÓN SPA E INTERACTIVIDAD ================= -->
+    <script>
+        let currentAmount = 50;
+        let currentFrequency = 'Donación Única';
+
+        // Sistema de Navegación SPA por Apartados Independientes
+        function navigateTo(viewId) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Mostrar únicamente la vista seleccionada
+            const targetSection = document.getElementById(`view-${viewId}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            // Actualizar estado activo en barra de navegación desktop
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const indicator = btn.querySelector('.nav-indicator');
+                if (btn.dataset.view === viewId) {
+                    btn.classList.remove('text-gray-700', 'font-medium');
+                    btn.classList.add('text-terracotta-500', 'font-semibold');
+                    if (indicator) indicator.classList.remove('hidden');
+                } else {
+                    btn.classList.remove('text-terracotta-500', 'font-semibold');
+                    btn.classList.add('text-gray-700', 'font-medium');
+                    if (indicator) indicator.classList.add('hidden');
+                }
+            });
+
+            // Actualizar estado activo en menú móvil y cerrarlo
+            document.querySelectorAll('.mobile-link').forEach(btn => {
+                if (btn.dataset.view === viewId) {
+                    btn.className = 'mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-bold text-terracotta-500 bg-terracotta-50';
+                } else {
+                    btn.className = 'mobile-link w-full text-left block px-4 py-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-forest-50';
+                }
+            });
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Subir suavemente al inicio de la página
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegar a Contacto con motivo preseleccionado
+        function goToContactWithReason(reasonText) {
+            navigateTo('contacto');
+            const select = document.getElementById('contact-reason');
+            if (select) {
+                select.value = reasonText;
+            }
+        }
+
+        function selectEmergencyReport() {
+            const select = document.getElementById('contact-reason');
+            const msg = document.getElementById('contact-message');
+            if (select) select.value = 'Reporte de fauna en peligro';
+            if (msg) {
+                msg.focus();
+                msg.placeholder = 'URGENTE: Indica municipio/vereda, punto de referencia, especie aproximada y si presenta heridas visibles...';
+            }
+        }
+
+        // Selector de Estadísticas en el Hero (Histórico Total vs Último Año)
+        function toggleStats(mode) {
+            const btnTotal = document.getElementById('stat-btn-total');
+            const btnYear = document.getElementById('stat-btn-year');
+            const rescued = document.getElementById('stat-rescued');
+            const species = document.getElementById('stat-species');
+            const reserves = document.getElementById('stat-reserves');
+
+            if (mode === 'total') {
+                btnTotal.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-forest-700 text-white transition-all';
+                btnYear.className = 'px-2.5 py-1 rounded-md text-[10px] font-semibold text-gray-600 hover:text-forest-800 transition-all';
+                rescued.textContent = '9,420+';
+                species.textContent = '42';
+                reserves.textContent = '150+';
+            } else {
+                btnYear.className = 'px-2.5 py-1 rounded-md text-[10px] font-bold bg-forest-700 text-white transition-all';
+                btnTotal.className = 'px-2.5 py-1 rounded-md text-[10px] font-semibold text-gray-600 hover:text-forest-800 transition-all';
+                rescued.textContent = '1,280+';
+                species.textContent = '28';
+                reserves.textContent = '18';
+            }
+        }
+
+        const impactCatalog = {
+            15: {
+                icon: 'fa-bowl-food',
+                text: 'Proporciona alimentación balanceada y suplementos nutricionales durante una semana completa para aves exóticas o crías rescatadas.'
+            },
+            35: {
+                icon: 'fa-shield-halved',
+                text: 'Patrocina el resguardo nocturno de 5 nidos de tortuga marina y el monitoreo con cámaras trampa en corredores biológicos.'
+            },
+            50: {
+                icon: 'fa-kit-medical',
+                text: 'Financia un kit completo de atención veterinaria de emergencia, antibióticos y sueros para fauna rescatada de incendios o tráfico ilegal.'
+            },
+            100: {
+                icon: 'fa-tree',
+                text: 'Permite reforestar y proteger 300 m² de bosque nativo para jaguares, osos de anteojos y elefantes, garantizando su hogar.'
+            }
+        };
+
+        // Menú móvil toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Frecuencia de donación
+        function setFrequency(freq) {
+            currentFrequency = freq;
+            document.getElementById('impact-freq-text').textContent = freq;
+            const btnOnce = document.getElementById('freq-once');
+            const btnMonthly = document.getElementById('freq-monthly');
+
+            if (freq === 'Donación Única') {
+                btnOnce.className = 'px-3.5 py-1.5 rounded-md text-xs font-bold bg-forest-700 text-white transition-all';
+                btnMonthly.className = 'px-3.5 py-1.5 rounded-md text-xs font-semibold text-gray-600 hover:text-forest-800 transition-all';
+            } else {
+                btnMonthly.className = 'px-3.5 py-1.5 rounded-md text-xs font-bold bg-forest-700 text-white transition-all';
+                btnOnce.className = 'px-3.5 py-1.5 rounded-md text-xs font-semibold text-gray-600 hover:text-forest-800 transition-all';
+            }
+        }
+
+        // Selección de monto predefinido
+        function selectAmount(amount, btn) {
+            currentAmount = amount;
+            document.getElementById('custom-amount-input').value = '';
+
+            document.querySelectorAll('.amount-btn').forEach(b => {
+                b.className = 'amount-btn py-3 px-3 rounded-xl border-2 border-gray-200 bg-white font-bold text-base text-forest-800 hover:border-terracotta-500 transition-all';
+            });
+            btn.className = 'amount-btn active py-3 px-3 rounded-xl border-2 border-terracotta-500 bg-terracotta-500 font-bold text-base text-white shadow-sm transition-all';
+
+            updateImpactDisplay(amount);
+        }
+
+        // Monto personalizado
+        function handleCustomAmount(val) {
+            const num = parseInt(val, 10);
+            if (!isNaN(num) && num >= 5) {
+                currentAmount = num;
+                document.querySelectorAll('.amount-btn').forEach(b => {
+                    b.className = 'amount-btn py-3 px-3 rounded-xl border-2 border-gray-200 bg-white font-bold text-base text-forest-800 hover:border-terracotta-500 transition-all';
+                });
+                updateImpactDisplay(num);
+            }
+        }
+
+        function updateImpactDisplay(amount) {
+            document.getElementById('impact-amount-text').textContent = amount;
+            document.getElementById('cta-amount-text').textContent = amount;
+
+            const preset = impactCatalog[amount];
+            if (preset) {
+                document.getElementById('impact-desc-text').textContent = preset.text;
+                document.getElementById('impact-icon').innerHTML = `<i class="fa-solid ${preset.icon}"></i>`;
+            } else {
+                document.getElementById('impact-icon').innerHTML = '<i class="fa-solid fa-hand-holding-heart"></i>';
+                document.getElementById('impact-desc-text').textContent = 
+                    `Tu aporte personalizado de $${amount} USD respalda directamente las operaciones de rescate veterinario, alimento y vigilancia de reservas naturales.`;
+            }
+        }
+
+        // Filtro de especies
+        function filterSpecies(category, btn) {
+            document.querySelectorAll('.species-filter').forEach(el => {
+                el.className = 'species-filter px-4 py-2 rounded-full text-xs font-semibold bg-white text-gray-700 hover:bg-forest-50 border border-gray-200 transition-all';
+            });
+            btn.className = 'species-filter active px-4 py-2 rounded-full text-xs font-bold bg-forest-700 text-white shadow-xs transition-all';
+
+            document.querySelectorAll('.species-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Filtro de noticias
+        function filterNews(cat, btn) {
+            document.querySelectorAll('.news-filter').forEach(el => {
+                el.className = 'news-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:bg-forest-50 transition-all';
+            });
+            btn.className = 'news-filter active px-3.5 py-1.5 rounded-full text-xs font-bold bg-forest-700 text-white transition-all';
+
+            document.querySelectorAll('.news-card').forEach(card => {
+                if (cat === 'all' || card.dataset.newsCat === cat) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Datos de artículos completos para el Modal de Noticias
+        const newsArticles = [
+            {
+                tag: 'RESCATE EXITOSO',
+                date: 'Publicado hace 3 días &bull; Reserva Natural El Bosque',
+                title: 'Regreso a la libertad: 18 aves exóticas vuelven a su bosque tras 6 meses de rehabilitación',
+                img: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=900&q=80',
+                paragraphs: [
+                    'Después de ser decomisadas en operativos contra el tráfico ilegal de fauna silvestre, 12 guacamayas rojas y 6 tucanes esmeralda ingresaron a nuestro centro de rehabilitación con desnutrición y plumaje recortado.',
+                    'Durante seis meses, nuestro equipo de biólogos y médicos veterinarios llevó a cabo terapias de fortalecimiento muscular en aviarios de vuelo largo y readaptación a frutos nativos del bosque.',
+                    'La liberación se realizó al amanecer en la zona núcleo de la Reserva El Bosque. Todas las aves portan anillos de monitoreo y han sido avistadas integrándose con bandadas silvestres.'
+                ]
+            },
+            {
+                tag: 'VIDA MARINA',
+                date: 'Publicado hace 1 semana &bull; Programa Costero',
+                title: 'Récord histórico: más de 4,500 neonatos de tortuga marina protegidos esta temporada',
+                img: 'https://images.unsplash.com/photo-1591025207163-942350e47db2?auto=format&fit=crop&w=900&q=80',
+                paragraphs: [
+                    'El trabajo coordinado entre voluntarios, pescadores artesanales aliados y nuestros biólogos marinos permitió resguardar 62 nidos de tortuga verde y tortuga carey durante toda la temporada de desove.',
+                    'Gracias a la reubicación segura de nidadas amenazadas por mareas altas y al patrullaje nocturno continuo, la tasa de eclosión alcanzó un 94%, superando cualquier registro previo de la fundación.'
+                ]
+            },
+            {
+                tag: 'HÁBITAT',
+                date: 'Publicado hace 2 semanas &bull; Corredor Andino-Amazónico',
+                title: 'Ampliamos en 1,200 hectáreas el corredor biológico protegido para el jaguar',
+                img: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80',
+                paragraphs: [
+                    'Mediante acuerdos de conservación con propietarios locales y el apoyo de donantes mensuales, incorporamos 1,200 hectáreas de bosque primario al corredor biológico del jaguar.',
+                    'En las primeras dos semanas de monitoreo, nuestras 24 cámaras trampa solares registraron el paso de tres ejemplares adultos y una hembra con cría.'
+                ]
+            },
+            {
+                tag: 'LOGRO LEGAL',
+                date: 'Publicado hace 3 semanas &bull; Coalición Ambiental',
+                title: 'Nueva ley endurece sanciones contra el tráfico de fauna silvestre gracias a nuestra coalición',
+                img: 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=900&q=80',
+                paragraphs: [
+                    'Tras presentar evidencia científica y jurídica recopilada en más de 300 casos de rescate, la nueva normativa establece penas efectivas contra redes de tráfico de especies en peligro y declara 34 humedales como zonas intangibles de conservación.'
+                ]
+            }
+        ];
+
+        const newsModal = document.getElementById('news-modal');
+        function openNewsModal(idx) {
+            const item = newsArticles[idx];
+            if (!item) return;
+            document.getElementById('news-modal-img').src = item.img;
+            document.getElementById('news-modal-tag').textContent = item.tag;
+            document.getElementById('news-modal-date').innerHTML = item.date;
+            document.getElementById('news-modal-title').textContent = item.title;
+            document.getElementById('news-modal-body').innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join('');
+            newsModal.classList.remove('hidden');
+            newsModal.classList.add('flex');
+        }
+
+        function closeNewsModal() {
+            newsModal.classList.add('hidden');
+            newsModal.classList.remove('flex');
+        }
+        newsModal.addEventListener('click', (e) => {
+            if (e.target === newsModal) closeNewsModal();
+        });
+
+        // Modal de donación
+        const donationModal = document.getElementById('donation-modal');
+        function openDonationModal(concept, amount) {
+            document.getElementById('modal-concept').textContent = `${concept} (${currentFrequency})`;
+            document.getElementById('modal-amount').value = amount;
+            donationModal.classList.remove('hidden');
+            donationModal.classList.add('flex');
+        }
+
+        function closeDonationModal() {
+            donationModal.classList.add('hidden');
+            donationModal.classList.remove('flex');
+        }
+
+        donationModal.addEventListener('click', (e) => {
+            if (e.target === donationModal) closeDonationModal();
+        });
+
+        // Notificación Toast
+        let toastTimer;
+        function showToast(title, text) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-text').textContent = text;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 6500);
+        }
+
+        function hideToast() {
+            document.getElementById('toast-box').classList.add('hidden');
+        }
+
+        // Formulario Modal de Donación
+        document.getElementById('modal-donation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('donor-name').value;
+            const amount = document.getElementById('modal-amount').value;
+            const concept = document.getElementById('modal-concept').textContent;
+            closeDonationModal();
+            this.reset();
+            showToast(
+                `¡Gracias por salvar vidas, ${name}!`,
+                `Hemos recibido tu aporte de $${amount} USD para "${concept}". Tu certificado de conservación fue enviado a tu correo.`
+            );
+        });
+
+        // Formulario Directo en Vista Cómo Ayudar
+        document.getElementById('inline-donation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('inline-donor-name').value;
+            this.reset();
+            showToast(
+                `¡Aporte confirmado, ${name}!`,
+                `Tu donación de $${currentAmount} USD (${currentFrequency}) ya está ayudando a proteger fauna silvestre en peligro.`
+            );
+        });
+
+        // Formulario de Contacto conectado a Google Sheets mediante Apps Script.
+        // IMPORTANTE: reemplaza la URL de ejemplo por la URL de implementación /exec.
+        const GOOGLE_SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbye254d-OiIwf594s44nE6Sr6ziacC3D2AcoITQgVIle96qvUzzOrS8jfczh37Q1Pc/exec';
+
+        document.getElementById('contact-page-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const form = this;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const submitLabel = submitButton.querySelector('span');
+            const originalLabel = submitLabel.textContent;
+            const name = document.getElementById('contact-name').value.trim();
+            const email = document.getElementById('contact-email').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const reason = document.getElementById('contact-reason').value;
+            const message = document.getElementById('contact-message').value.trim();
+            const banner = document.getElementById('contact-confirmation-banner');
+
+            if (!GOOGLE_SHEETS_WEB_APP_URL.startsWith('https://script.google.com/macros/s/')) {
+                showToast('Falta configurar la conexión', 'Agrega la URL de implementación de Google Apps Script en el código de la página.');
+                return;
+            }
+
+            const payload = {
+                nombre: name,
+                correo: email,
+                telefono: phone,
+                motivo: reason,
+                detalles: message,
+                origen: window.location.href
+            };
+
+            submitButton.disabled = true;
+            submitButton.classList.add('opacity-60', 'cursor-not-allowed');
+            submitLabel.textContent = 'Enviando...';
+
+            try {
+                // Apps Script responde desde otro dominio. no-cors permite enviar el POST
+                // como texto plano, pero el navegador no permite leer la respuesta del servidor.
+                await fetch(GOOGLE_SHEETS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById('contact-confirm-title').textContent = `¡Gracias, ${name}! Tu solicitud fue enviada.`;
+                document.getElementById('contact-confirm-desc').textContent = reason === 'Reporte de fauna en peligro'
+                    ? 'Tu reporte fue transmitido para registro. Nuestro equipo podrá revisar los datos en la hoja de contactos.'
+                    : 'Tu mensaje fue transmitido para registro. Nuestro equipo podrá revisar los datos en la hoja de contactos.';
+                banner.classList.remove('hidden');
+                form.reset();
+                showToast('Solicitud enviada', 'Revisa la hoja de Google Sheets para confirmar que el registro haya llegado.');
+            } catch (error) {
+                console.error('Error al enviar el formulario de contacto:', error);
+                showToast('No se pudo enviar', 'Verifica tu conexión e inténtalo nuevamente. Tus datos siguen en el formulario.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.classList.remove('opacity-60', 'cursor-not-allowed');
+                submitLabel.textContent = originalLabel;
+            }
+        });
+
+        // Boletín Footer
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.reset();
+            showToast(
+                '¡Suscripción Exitosa!',
+                'Ya formas parte de la red de protectores de la Fundación Salvemos Vidas.'
+            );
+        });
+    </script>
+</body>
+</html>
